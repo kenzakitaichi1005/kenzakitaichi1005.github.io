@@ -11,16 +11,25 @@
   .hero { background: linear-gradient(135deg, #14532d 0%, #0d1117 65%); border-bottom: 1px solid var(--line); padding: 30px 16px 22px; }
   .hero-in { max-width: 860px; margin: 0 auto; }
   .hero h1 { font-size: 24px; margin: 0 0 6px; line-height: 1.4; }
-  .hero p { color: #c9d1d9; margin: 0; font-size: 13px; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 16px 16px 48px; }
+  .hero p { color: #c9d1d9; margin: 0 0 10px; font-size: 13px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 12px; }
+  .chip b { color: var(--green); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 6px 16px 48px; }
+  .tabs { position: sticky; top: 0; background: var(--bg); padding: 12px 0; display: flex; gap: 8px; z-index: 5; }
+  .tabs button { flex: 1; padding: 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 15px; cursor: pointer; }
+  .tabs button.active { background: var(--accent); border-color: var(--accent); font-weight: bold; }
   .search { width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 15px; margin-bottom: 14px; }
   .search::placeholder { color: var(--muted); }
+  .legend { color: var(--muted); font-size: 12px; margin: 0 0 14px; line-height: 1.6; }
   .genre { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
   .genre h2 { margin: 0 0 10px; font-size: 16px; display: flex; justify-content: space-between; align-items: baseline; }
   .genre h2 .cnt { color: var(--muted); font-size: 12px; font-weight: normal; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
   .item { border-radius: 10px; background: var(--card2); padding: 10px 12px; }
+  .item.on { outline: 1px solid var(--accent); }
   .cmd { font-weight: bold; font-size: 15px; color: var(--green); word-break: break-all; }
+  .badge { display: inline-block; background: var(--accent); color: #fff; font-size: 10px; font-weight: bold; border-radius: 999px; padding: 2px 8px; margin-left: 8px; vertical-align: 2px; }
   .alias { color: var(--muted); font-size: 12px; margin-top: 2px; word-break: break-all; }
   .prev { color: #c9d1d9; font-size: 12px; margin-top: 4px; line-height: 1.5; }
 </style>
@@ -28,22 +37,28 @@
 <body>
 <div class="hero"><div class="hero-in">
 <h1>🤖 剣崎たいち bot コマンド一覧</h1>
-<p>チャットで「!」から始まるコマンドを打つと bot が返事をします。全140種。</p>
+<p>チャットで「!」から始まるコマンドを打つと bot が返事をします。</p>
+<div class="chips">
+<span class="chip">全 <b>140</b> 種</span>
+<span class="chip">Twitchでも有効 <b>24</b> 種</span>
+<span class="chip">Kickでは全コマンド有効</span>
+</div>
 </div></div>
 <div class="wrap">
-<input class="search" id="q" type="search" placeholder="コマンドを検索">
-<div class="genre"><h2>コマンド追加リクエスト</h2>
-<p style="color:#c9d1d9;font-size:13px;margin:0 0 10px">追加してほしいコマンドがあったら送ってください。内容は配信者側でのみ確認します。</p>
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeYqhrO1O6JOItBG2ucBas5CQuCpOqf1tu8nPGJKIlVI5XRog/viewform?embedded=true" width="100%" height="560" frameborder="0" marginheight="0" marginwidth="0" style="background:#fff;border-radius:10px">読み込んでいます…</iframe>
-<p style="font-size:12px;margin:10px 0 0"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeYqhrO1O6JOItBG2ucBas5CQuCpOqf1tu8nPGJKIlVI5XRog/viewform" target="_blank" rel="noopener" style="color:var(--green)">フォームが表示されない場合はこちら</a></p>
+<div class="tabs">
+<button id="tabbtn-list" class="active" onclick="showTab('list')">コマンド一覧</button>
+<button id="tabbtn-form" onclick="showTab('form')">追加リクエスト</button>
 </div>
+<div id="tab-list">
+<input class="search" id="q" type="search" placeholder="コマンドを検索">
+<p class="legend">「Twitchでも有効」のバッジが付いたコマンドは、現在 Twitch でも使えます。バッジのないコマンドは Kick でのみ有効です。</p>
 <div class="genre"><h2>動的コマンド <span class="cnt">59種</span></h2><div class="grid">
-<div class="item"><div class="cmd">!job</div></div>
+<div class="item on"><div class="cmd">!job<span class="badge">Twitchでも有効</span></div></div>
 <div class="item"><div class="cmd">!8192</div></div>
-<div class="item"><div class="cmd">!気温</div><div class="alias">!きおん / !天気 / !てんき / !交野 / !かたの</div></div>
-<div class="item"><div class="cmd">!おみくじ</div><div class="alias">!omikuji</div></div>
+<div class="item on"><div class="cmd">!気温<span class="badge">Twitchでも有効</span></div><div class="alias">!きおん / !天気 / !てんき / !交野 / !かたの</div></div>
+<div class="item on"><div class="cmd">!おみくじ<span class="badge">Twitchでも有効</span></div><div class="alias">!omikuji</div></div>
 <div class="item"><div class="cmd">!じゃんけん</div><div class="alias">!janken / !グー / !ぐー / !rock / !チョキ / !ちょき / !scissors / !パー / !ぱー / !paper</div></div>
-<div class="item"><div class="cmd">!ゾス</div><div class="alias">!ぞす</div></div>
+<div class="item on"><div class="cmd">!ゾス<span class="badge">Twitchでも有効</span></div><div class="alias">!ぞす</div></div>
 <div class="item"><div class="cmd">!休み</div><div class="alias">!やすみ</div></div>
 <div class="item"><div class="cmd">!スロット</div><div class="alias">!すろっと / !slot</div></div>
 <div class="item"><div class="cmd">!相性</div><div class="alias">!あいしょう</div></div>
@@ -83,8 +98,8 @@
 <div class="item"><div class="cmd">!答え</div><div class="alias">!こたえ / !解答 / !かいとう</div></div>
 <div class="item"><div class="cmd">!今年のゲーム</div><div class="alias">!ことしのゲーム</div></div>
 <div class="item"><div class="cmd">!ゲームランキング</div><div class="alias">!げーむらんきんぐ</div></div>
-<div class="item"><div class="cmd">!ゲーム一覧</div><div class="alias">!げーむいちらん / !ゲーム / !げーむ / !ゲームリスト / !げーむりすと</div></div>
-<div class="item"><div class="cmd">!剣崎たいちあるある</div><div class="alias">!たいちあるある / !あるある</div></div>
+<div class="item on"><div class="cmd">!ゲーム一覧<span class="badge">Twitchでも有効</span></div><div class="alias">!げーむいちらん / !ゲーム / !げーむ / !ゲームリスト / !げーむりすと</div></div>
+<div class="item on"><div class="cmd">!剣崎たいちあるある<span class="badge">Twitchでも有効</span></div><div class="alias">!たいちあるある / !あるある</div></div>
 <div class="item"><div class="cmd">!地震</div><div class="alias">!じしん</div></div>
 <div class="item"><div class="cmd">!配信時間</div><div class="alias">!はいしんじかん</div></div>
 <div class="item"><div class="cmd">!フォロワー</div><div class="alias">!ふぉろわー</div></div>
@@ -92,7 +107,7 @@
 <div class="item"><div class="cmd">!拍手</div><div class="alias">!はくしゅ / !clap</div></div>
 <div class="item"><div class="cmd">!雨</div><div class="alias">!あめ</div></div>
 <div class="item"><div class="cmd">!行事</div><div class="alias">!ぎょうじ / !イベント / !いべんと</div></div>
-<div class="item"><div class="cmd">!研修</div><div class="alias">!けんしゅう</div></div>
+<div class="item on"><div class="cmd">!研修<span class="badge">Twitchでも有効</span></div><div class="alias">!けんしゅう</div></div>
 <div class="item"><div class="cmd">!年齢</div><div class="alias">!ねんれい / !たいちの年齢</div></div>
 <div class="item"><div class="cmd">!祝日</div><div class="alias">!しゅくじつ / !次の祝日</div></div>
 <div class="item"><div class="cmd">!ダイス対決</div><div class="alias">!だいすたいけつ</div></div>
@@ -121,23 +136,23 @@
 <div class="item"><div class="cmd">!discord</div><div class="prev">https://discord.gg/cDUAhsNQS</div></div>
 <div class="item"><div class="cmd">!youtube</div><div class="prev">https://youtube.com/@isoyamakirinuki?si=PexOs1iBew5KtpoO</div></div>
 <div class="item"><div class="cmd">!ピクシブ</div><div class="alias">!pixiv / !ぴくしぶ</div><div class="prev">https://www.pixiv.net/users/115348088</div></div>
-<div class="item"><div class="cmd">!国近</div><div class="alias">!くにちか</div><div class="prev">また一日が終わった。結局何もできなかった。何も新しいことができなかった。明日からどうしよう、そんな感じで夜も眠れないときがありました。</div></div>
+<div class="item on"><div class="cmd">!国近<span class="badge">Twitchでも有効</span></div><div class="alias">!くにちか</div><div class="prev">また一日が終わった。結局何もできなかった。何も新しいことができなかった。明日からどうしよう、そんな感じで夜も眠れないときがありました。</div></div>
 <div class="item"><div class="cmd">!アンテ国近</div><div class="alias">!あんてくにちか</div><div class="prev">https://youtu.be/JGq8ErMAjxM</div></div>
-<div class="item"><div class="cmd">!メタモン</div><div class="prev">やることがメタモンなんだよ</div></div>
-<div class="item"><div class="cmd">!ハンバーグ</div><div class="alias">!はんばーぐ</div><div class="prev">みてない人だったらハンバーグかハンバーガーどっち食べたかもわからないはずでは　定食屋に行ってハンバーグ食べた可能性もある　ということはハンバ</div></div>
+<div class="item on"><div class="cmd">!メタモン<span class="badge">Twitchでも有効</span></div><div class="prev">やることがメタモンなんだよ</div></div>
+<div class="item on"><div class="cmd">!ハンバーグ<span class="badge">Twitchでも有効</span></div><div class="alias">!はんばーぐ</div><div class="prev">みてない人だったらハンバーグかハンバーガーどっち食べたかもわからないはずでは　定食屋に行ってハンバーグ食べた可能性もある　ということはハンバ</div></div>
 <div class="item"><div class="cmd">!とみ田</div><div class="alias">!とみた</div><div class="prev">美味しいって言ってる人は味覚障害なのかな？(笑)</div></div>
 <div class="item"><div class="cmd">!ガチャ</div><div class="prev">https://kenzakitaichi1005.github.io/</div></div>
 <div class="item"><div class="cmd">!ファン太</div><div class="alias">!ふぁんた</div><div class="prev">不倫ファン太とそれにまた開いたゴミVtuber。 結局お前らは配信じゃなくて、馴れ合いが大好きだっただけ お前らみたいなゴミのせいでストグラ</div></div>
 <div class="item"><div class="cmd">!カナエ</div><div class="alias">!かなえ</div><div class="prev">カナエのコミュ全部観ました。学マス好きなので特に何も言いませんが、カナエというキャラクターは全部好きなんですけど、どうしてもP自体への解釈が</div></div>
-<div class="item"><div class="cmd">!しげ</div><div class="alias">!shige / !djshige</div><div class="prev">DJ SHIGE（本名：林茂俊）。1985年12月2日生まれ、青森県三沢市拠点のクラブDJ・配信者。ベストボディ青森大会3位入賞歴あり。雑談</div></div>
-<div class="item"><div class="cmd">!ファンティア</div><div class="alias">!fantia</div><div class="prev">剣崎たいちがファンティア作ったら入ってくれますか？</div></div>
+<div class="item on"><div class="cmd">!しげ<span class="badge">Twitchでも有効</span></div><div class="alias">!shige / !djshige</div><div class="prev">DJ SHIGE（本名：林茂俊）。1985年12月2日生まれ、青森県三沢市拠点のクラブDJ・配信者。ベストボディ青森大会3位入賞歴あり。雑談</div></div>
+<div class="item on"><div class="cmd">!ファンティア<span class="badge">Twitchでも有効</span></div><div class="alias">!fantia</div><div class="prev">剣崎たいちがファンティア作ったら入ってくれますか？</div></div>
 <div class="item"><div class="cmd">!ミク</div><div class="alias">!miku / !みく</div><div class="prev">初音ミク（CV01）。2007年8月31日発売のバーチャル・シンガー。年齢16歳、身長158cm、体重42kg、CVは藤田咲。青緑色のツイン</div></div>
 <div class="item"><div class="cmd">!コープスソウル</div><div class="alias">!こーぷすそうる / !corpsesoul</div><div class="prev">https://ncode.syosetu.com/n3611lg/</div></div>
 <div class="item"><div class="cmd">!鳥</div><div class="alias">!とり</div><div class="prev">鳥がめっちゃ4んでました！なんなのこれー！！！怖い😨</div></div>
 <div class="item"><div class="cmd">!3次元</div><div class="alias">!３次元 / !さんじげん</div><div class="prev">3次元の交尾動画が流れてくるが、俺は別にエロいことをしたいわけじゃ無いンダよな。甘い甘い恋愛の先にあるもの、それを求めます</div></div>
-<div class="item"><div class="cmd">!熊</div><div class="alias">!くま</div><div class="prev">天才的な考え思いついた！熊に餌をあげれば良いねん。そしたら熊も人に懐いて、人間に感謝しながら山に帰っていく。これで被害は無くなるはず。変に追</div></div>
-<div class="item"><div class="cmd">!充電</div><div class="alias">!じゅうでん</div><div class="prev">充電させてもらえたら食べようかなって思ってたんですけど……</div></div>
-<div class="item"><div class="cmd">!オリパ</div><div class="alias">!オンラインオリパ / !おりぱ / !おんらいんおりぱ</div><div class="prev">こういうのを買い占める人はオンラインオリパサイトに流通している。こういうのは大体が定価で売れるから、ギャンブルの道具として使われている。いわ</div></div>
+<div class="item on"><div class="cmd">!熊<span class="badge">Twitchでも有効</span></div><div class="alias">!くま</div><div class="prev">天才的な考え思いついた！熊に餌をあげれば良いねん。そしたら熊も人に懐いて、人間に感謝しながら山に帰っていく。これで被害は無くなるはず。変に追</div></div>
+<div class="item on"><div class="cmd">!充電<span class="badge">Twitchでも有効</span></div><div class="alias">!じゅうでん</div><div class="prev">充電させてもらえたら食べようかなって思ってたんですけど……</div></div>
+<div class="item on"><div class="cmd">!オリパ<span class="badge">Twitchでも有効</span></div><div class="alias">!オンラインオリパ / !おりぱ / !おんらいんおりぱ</div><div class="prev">こういうのを買い占める人はオンラインオリパサイトに流通している。こういうのは大体が定価で売れるから、ギャンブルの道具として使われている。いわ</div></div>
 <div class="item"><div class="cmd">!カウントダウン</div><div class="alias">!かうんとだうん</div><div class="prev">剣崎たいちさんの社会人カウントダウンページはこちら！ https://share.saruwakakun.com/vZONl9FsELEI</div></div>
 <div class="item"><div class="cmd">!倉本</div><div class="alias">!くらもと / !倉本千奈 / !くらもとちな / !千奈 / !ちな</div><div class="prev">義務</div></div>
 <div class="item"><div class="cmd">!イラスト</div><div class="alias">!いらすと</div><div class="prev">折れちゃったか、剣崎。下から追い上げてくれるライバルだと思ってたのに、剣崎のことを。</div></div>
@@ -145,19 +160,19 @@
 <div class="item"><div class="cmd">!鳩</div><div class="alias">!はと</div><div class="prev">3勝1敗1分</div></div>
 <div class="item"><div class="cmd">!にじさんじ</div><div class="alias">!ホロライブ / !ほろらいぶ / !php / !hpv / !vtuber</div><div class="prev">早くにじさんじとかホロライブがさ、ないのかな、あの、なんかH、HPV？ え、なんだっけ、HPV。でさー、ハッキングされてさー、なんか全顔写真</div></div>
 <div class="item"><div class="cmd">!鼻くそ</div><div class="alias">!はなくそ / !リップ / !りっぷ</div><div class="prev">https://youtube.com/shorts/PSyvAtfksK4?si=lPEVAFqpnfvItXPeED</div></div>
-<div class="item"><div class="cmd">!魚</div><div class="alias">!さかな</div><div class="prev">あれ、魚って足あるっけ？ないよな。ないよ。https://youtube.com/shorts/BGeF-Dm37u8?si=yVVefqU</div></div>
+<div class="item on"><div class="cmd">!魚<span class="badge">Twitchでも有効</span></div><div class="alias">!さかな</div><div class="prev">あれ、魚って足あるっけ？ないよな。ないよ。https://youtube.com/shorts/BGeF-Dm37u8?si=yVVefqU</div></div>
 <div class="item"><div class="cmd">!市長</div><div class="alias">!しちょう / !山本けい / !やまもとけい / !山本 / !やまもと</div><div class="prev">https://x.com/keiyamamoto0312?s=11</div></div>
 <div class="item"><div class="cmd">!大工</div><div class="alias">!だいく / !部屋 / !へや</div><div class="prev">真面目な話部屋作ろうかな</div></div>
 <div class="item"><div class="cmd">!ぶいすぽ</div><div class="alias">!vspo</div><div class="prev">今回の件、ふぁんたさんには誹謗中傷にあたることしてしまったけど、ぶいすぽのVなんて一言も言ってないし、それに関連付けてツイートした剣崎たいち</div></div>
 <div class="item"><div class="cmd">!ローソン</div><div class="alias">!lawson</div><div class="prev">コンビニのトイレで吐いてしまって詰まってしまい掃除しています。臭くて体調悪くて死にそうです。自分でやれとのことでしんどい。治らなかったら損害</div></div>
-<div class="item"><div class="cmd">!花海佑芽</div><div class="alias">!はなうめゆめ / !花海 / !はなうめ / !佑芽 / !ゆめ</div><div class="prev">花海佑芽のおっぱい触る夢見てすごい</div></div>
+<div class="item on"><div class="cmd">!花海佑芽<span class="badge">Twitchでも有効</span></div><div class="alias">!はなうめゆめ / !花海 / !はなうめ / !佑芽 / !ゆめ</div><div class="prev">花海佑芽のおっぱい触る夢見てすごい</div></div>
 <div class="item"><div class="cmd">!女体化</div><div class="alias">!じょたいか</div><div class="prev">剣崎たいちオリジナル立ち絵を作ります。剣崎たいちの女体化つくる</div></div>
 <div class="item"><div class="cmd">!パートナー</div><div class="alias">!ぱーとなー</div><div class="prev">あと4日平均同接75以上だとパートナーなれるよ！今確認したら6分の2だった。</div></div>
 <div class="item"><div class="cmd">!配信</div><div class="alias">!はいしん</div><div class="prev">自殺したニコ生配信者、茂原とかパチ配信をたまに見てたから悲しい。どんな人でもいなくなると悲しいものだ。俺の高校生活は何もなかったけど、何やか</div></div>
 <div class="item"><div class="cmd">!フレコ</div><div class="alias">!ふれこ</div><div class="prev">剣崎たいちさんの学マスフレコはこちら「V35XJ6SL」</div></div>
 <div class="item"><div class="cmd">!親</div><div class="alias">!おや / !教育 / !きょういく</div><div class="prev">そこそこ裕福な家庭に生まれて、一人暮らしできるくらいの仕送り貰ってるのに自分が上手くいかなかったのは親の教育とか言ってる人のツイート流れてき</div></div>
-<div class="item"><div class="cmd">!魔王</div><div class="alias">!まおう</div><div class="prev">今日から本気で配信征服はじめる 俺が全ての領域を支配する魔王だ 配信界の魔王。全てを飲み込むブラックホールになる。本気で征服しにいくぞ</div></div>
-<div class="item"><div class="cmd">!下剋上</div><div class="alias">!げこくじょう</div><div class="prev">今から配信やる人は配信者になりたいのかタレント気取りしたいのか　腹立つから全部壊して覆す。上にいる人らは安心しきっているが、下には俺がいる。</div></div>
+<div class="item on"><div class="cmd">!魔王<span class="badge">Twitchでも有効</span></div><div class="alias">!まおう</div><div class="prev">今日から本気で配信征服はじめる 俺が全ての領域を支配する魔王だ 配信界の魔王。全てを飲み込むブラックホールになる。本気で征服しにいくぞ</div></div>
+<div class="item on"><div class="cmd">!下剋上<span class="badge">Twitchでも有効</span></div><div class="alias">!げこくじょう</div><div class="prev">今から配信やる人は配信者になりたいのかタレント気取りしたいのか　腹立つから全部壊して覆す。上にいる人らは安心しきっているが、下には俺がいる。</div></div>
 <div class="item"><div class="cmd">!ハンタウイルス</div><div class="alias">!はんたういるす</div><div class="prev">この世界はハンターウイルスによって終わるらしい。ヒトヒトの感染も確認されている。神による人類の選別が始まった。見た感じ死亡率も高い</div></div>
 <div class="item"><div class="cmd">!古事記</div><div class="alias">!こじき</div><div class="prev">ゆうちょ銀行(Japan Post Bank)です。記号・番号 ⬛⬛ 支店名 ⬛⬛ 口座番号 ⬛⬛</div></div>
 <div class="item"><div class="cmd">!ディーン</div><div class="alias">!dean</div><div class="prev">大学に行くための努力もしないで、レベルの低い大学に行って人生が終わったと思うのは贅沢だよ</div></div>
@@ -172,25 +187,42 @@
 <div class="item"><div class="cmd">!レイジ1</div><div class="alias">!rage1</div><div class="prev">正直RAGEであの時ノーマン出してたら人生が変わっていたと思うとマジで喪失感が凄くて、大阪に帰ってもずっと後悔し続けている。本当に無気力でた</div></div>
 <div class="item"><div class="cmd">!レイジ2</div><div class="alias">!rage2</div><div class="prev">RAGEでの俺はシャドバ勝つというより、恥ずかしくない負けをしようとしていた。安全なプレイばかりして責めていない。挑戦することから逃げてばか</div></div>
 <div class="item"><div class="cmd">!久美子</div><div class="alias">!くみこ</div><div class="prev">思ったこと正直に言ってしまう久美子みたいな人間かも俺</div></div>
-<div class="item"><div class="cmd">!片親</div><div class="alias">!かたおや</div><div class="prev">私は片親ですが、父親がいないだけで男の性格は大きく変わると思います。手本となる大人が身近にいないのだから</div></div>
+<div class="item on"><div class="cmd">!片親<span class="badge">Twitchでも有効</span></div><div class="alias">!かたおや</div><div class="prev">私は片親ですが、父親がいないだけで男の性格は大きく変わると思います。手本となる大人が身近にいないのだから</div></div>
 <div class="item"><div class="cmd">!非日常</div><div class="alias">!ひにちじょう</div><div class="prev">中学からの親友と遊んだんだけど楽しいとかいう感情じゃなくて早く家に帰りたいという気持ちになった。非日常に染まり切ったのかもしれない</div></div>
 <div class="item"><div class="cmd">!感謝</div><div class="alias">!かんしゃ</div><div class="prev">菜食主義の気持ちも分かる。豚も牛も食べられる為には生まれてきてないだろうし、「痛そう、可哀想」と感じるのは人間の普通の感情だと思う。だがそこ</div></div>
 <div class="item"><div class="cmd">!バカ</div><div class="alias">!ばか</div><div class="prev">この世はバカばっかりだ でも気づいたらその先頭に僕が立ってた</div></div>
 <div class="item"><div class="cmd">!ビッツ</div><div class="alias">!びっつ / !投げ銭 / !なげせん</div><div class="prev">サブスクは広告なしで観れるしいいと思うけれど、ビッツ投げ銭は解禁しないぞ！</div></div>
-<div class="item"><div class="cmd">!メタモルフォーゼ</div><div class="alias">!めたもるふぉーぜ</div><div class="prev">メタモルフォーゼ　準備は OK？ 大丈夫 cause I&#x27;m the roses メタモルフォーゼ　脱ぎ捨てた昨日 誰かじゃないわたしのため</div></div>
-<div class="item"><div class="cmd">!夜ご飯</div><div class="alias">!よるごはん / !夜ごはん</div><div class="prev">今日の夜ご飯は？ たいちの夜ご飯写真63枚から1つ当たるガチャです https://kenzakitaichi1005.github.io/</div></div>
-<div class="item"><div class="cmd">!超かぐや姫</div><div class="alias">!超かぐや / !ちょうかぐやひめ / !ちょうかぐや</div><div class="prev">超かぐやの批評が沢山流れてくる。最近アニメに対して考えすぎな人多いよね。変にリアルを求めるっていうか。もっと単純にこの作品は「今のアニメって</div></div>
+<div class="item on"><div class="cmd">!メタモルフォーゼ<span class="badge">Twitchでも有効</span></div><div class="alias">!めたもるふぉーぜ</div><div class="prev">メタモルフォーゼ　準備は OK？ 大丈夫 cause I&#x27;m the roses メタモルフォーゼ　脱ぎ捨てた昨日 誰かじゃないわたしのため</div></div>
+<div class="item on"><div class="cmd">!夜ご飯<span class="badge">Twitchでも有効</span></div><div class="alias">!よるごはん / !夜ごはん</div><div class="prev">今日の夜ご飯は？ たいちの夜ご飯写真63枚から1つ当たるガチャです https://kenzakitaichi1005.github.io/</div></div>
+<div class="item on"><div class="cmd">!超かぐや姫<span class="badge">Twitchでも有効</span></div><div class="alias">!超かぐや / !ちょうかぐやひめ / !ちょうかぐや</div><div class="prev">超かぐやの批評が沢山流れてくる。最近アニメに対して考えすぎな人多いよね。変にリアルを求めるっていうか。もっと単純にこの作品は「今のアニメって</div></div>
 </div></div>
 <div class="genre"><h2>その他</h2><div class="grid">
-<div class="item"><div class="cmd">!commands</div><div class="prev">このページへのリンクを返します</div></div>
+<div class="item on"><div class="cmd">!commands<span class="badge">Twitchでも有効</span></div><div class="prev">このページへのリンクを返します</div></div>
 <div class="item"><div class="cmd">!ping</div><div class="prev">bot の生存確認</div></div>
 </div></div>
 </div>
+<div id="tab-form" style="display:none">
+<div class="genre"><h2>コマンド追加リクエスト</h2>
+<p style="color:#c9d1d9;font-size:13px;margin:0 0 10px">追加してほしいコマンドがあったら送ってください。内容は配信者側でのみ確認します。</p>
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeYqhrO1O6JOItBG2ucBas5CQuCpOqf1tu8nPGJKIlVI5XRog/viewform?embedded=true" width="100%" height="560" frameborder="0" marginheight="0" marginwidth="0" style="background:#fff;border-radius:10px">読み込んでいます…</iframe>
+<p style="font-size:12px;margin:10px 0 0"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeYqhrO1O6JOItBG2ucBas5CQuCpOqf1tu8nPGJKIlVI5XRog/viewform" target="_blank" rel="noopener" style="color:var(--green)">フォームが表示されない場合はこちら</a></p>
+</div>
+</div>
+</div>
 <script>
+function showTab(name) {
+  document.getElementById('tab-list').style.display = name === 'list' ? '' : 'none';
+  const f = document.getElementById('tab-form');
+  if (f) f.style.display = name === 'form' ? '' : 'none';
+  document.getElementById('tabbtn-list').classList.toggle('active', name === 'list');
+  const bf = document.getElementById('tabbtn-form');
+  if (bf) bf.classList.toggle('active', name === 'form');
+  window.scrollTo(0, 0);
+}
 const q = document.getElementById('q');
 q.addEventListener('input', () => {
   const v = q.value.trim().toLowerCase();
-  document.querySelectorAll('.item').forEach(el => {
+  document.querySelectorAll('#tab-list .item').forEach(el => {
     el.style.display = (!v || el.textContent.toLowerCase().includes(v)) ? '' : 'none';
   });
 });
